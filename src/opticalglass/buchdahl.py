@@ -187,7 +187,7 @@ class Buchdahl2(Buchdahl):
     def update(self, nd, vd):
         omF, omC, delta_om, delta_om2 = self.om
         dFC = (nd - 1.0)/vd
-        v2 = (dFC - self.b*delta_om)/(self.m*delta_om - delta_om2)
+        v2 = (dFC - self.b*delta_om)/(self.m*delta_om + delta_om2)
         v1 = self.b + self.m*v2
         return nd, np.array([v1, v2])
 
