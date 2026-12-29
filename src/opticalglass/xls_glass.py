@@ -693,11 +693,12 @@ class RobbCatalog(GlassCatalogBase):
     chromatic coordinate <https://doi.org/10.1364/AO.22.001198>`_ . The
     copyright date for all 5 catalogs cited was 1980.
 
+    The dataset presented above appears to use 574.0nm, not the 'd' line, as the base wavelength for the quadratic model. See Table I in the referenced paper.
+
     Attributes:
         name: the catalog name
         catalog: dict lookup by glass name, value is decoded glassname and Buchdahl coefficients
     """
-
 
     def __init__(self, catalog_name: str, catalog: dict[str, Any]):
         self.name: str = catalog_name
@@ -724,7 +725,8 @@ class RobbCatalog(GlassCatalogBase):
         except KeyError:
             return None
         else:
-            wv0 = buchdahl.get_wv('d')
+            # base wavelength is 574nm, chosen to minimize the max error over the waveband.
+            wv0 = buchdahl.get_wv(574.0)
             gname_decode, rndx, nu1, nu2 = gdata
             g = buchdahl.Buchdahl(wv0, rndx, (nu1, nu2), 
                                   mat=gname, cat=self.name)
