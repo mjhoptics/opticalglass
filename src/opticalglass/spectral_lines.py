@@ -105,4 +105,8 @@ def get_wavelength(wvl) -> float | npt.NDArray:
         wvls = [(w if isinstance(w, float) else spectra[w]) for w in wvl]
         return np.array(wvls)
     else:  # use wvl as a key into spectra
-        return spectra[wvl]
+        try:
+            return spectra[wvl]
+        except KeyError:
+            return float(wvl)
+
