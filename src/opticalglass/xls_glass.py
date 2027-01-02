@@ -684,7 +684,7 @@ def get_robb_lib(fname='robb1983_data_final.txt') -> GlassLibrary:
     return robb_lib
 
 
-class RobbCatalog(GlassCatalogBase):
+class RobbCatalog(Mapping, GlassCatalogBase):
     """ glass catalog based on data in Robb, et als 1983 paper on Buchdahl's
     chromatic coordinate
 
@@ -718,7 +718,10 @@ class RobbCatalog(GlassCatalogBase):
 
     def __len__(self) -> int:
         return len(self.catalog)
-
+        
+    def __iter__(self):
+        return self.catalog.__iter__()
+    
     def create_glass(self, gname: str) -> OpticalMedium|None:
         try:
             gdata = self.catalog[gname]

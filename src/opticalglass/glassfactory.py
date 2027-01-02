@@ -185,14 +185,14 @@ def list_custom_glasses():
     """Lists the glasses registered in the custom glasses dict. """
     num_glasses = 0
     for lib in og_glass_libs['user']:
-        num_glasses += len(lib.catalog)
+        num_glasses += len(og_glass_libs['user'][lib].catalog)
     if num_glasses > 0:
         print("Medium         Catalog")
     else:
         print("None")
 
     for lib in og_glass_libs['user']:
-        for g in lib.catalog.values():
+        for g in og_glass_libs['user'][lib].catalog.values():
             print(f"{g.name():12s}   {g.catalog_name():10s}")
 
 
