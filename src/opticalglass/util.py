@@ -121,7 +121,7 @@ class DecodedGlassName:
         return (self.prefix, self.group, self.num, self.suffix)
 
 
-def decode_glass_name(glass_name: str) -> DecodedGlassName:
+def decode_glass_name(glass_name: str) -> DecodedGlassName | None:
     """Split glass_name into prefix, group, num, suffix.
 
     Manufacturers glass names follow a common pattern. At the simplest, it is
@@ -177,6 +177,8 @@ def decode_glass_name(glass_name: str) -> DecodedGlassName:
             prefix = ''
             gn2 = gn[0]
             suffix = gn[1]
+    else:
+        return None
 
     group = gn2
     num = ''
